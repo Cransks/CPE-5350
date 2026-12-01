@@ -1,0 +1,69 @@
+# vivado generated directories
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.sdk/
+*.tmp/
+
+# vivado generated files
+*.jou
+*.log
+*.str
+*.backup
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.wdb
+*.pb
+*.xpr
+
+# simulation artifacts
+xsim.dir/
+work/
+*.vcd
+*.wlf
+*.vvp
+*.fst
+*.vstf
+*.vcd.gz
+
+# synthesis and implementation artifacts
+*.edf
+*.edn
+*.ngc
+*.ngd
+*.ncd
+*.sdf
+*.bgn
+*.drc
+
+# build directories
+build/
+out/
+dist/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editor files
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# temporary files
+*.tmp
+*~
