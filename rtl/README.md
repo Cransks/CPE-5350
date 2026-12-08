@@ -12,7 +12,7 @@
 
 
 
-## Module Hierarchy
+## Module hierarchy
 
 ```mermaid
 flowchart TD
@@ -27,4 +27,31 @@ flowchart TD
     cordic_cla_stage --> cla
 
     rca --> full_adder
+```
+
+## Flow chart of a single RCA/CLA stage
+```mermaid
+flowchart TD
+    IN["Inputs (x, y, z)"]
+
+    IN --> H[High-angle multipliers]
+    IN --> L[Low-angle multipliers]
+    IN --> T[Threshold logic]
+    IN --> B[Bypass]
+
+    H --> HP[Positive high-angle rotation]
+    H --> HN[Negative high-angle rotation]
+
+    L --> LP[Positive low-angle rotation]
+    L --> LN[Negative low-angle rotation]
+
+    HP --> MUX[Output MUX]
+    HN --> MUX
+    LP --> MUX
+    LN --> MUX
+    B --> MUX
+
+    T -.-> MUX
+
+    MUX --> OUT["Outputs (x', y', z')"]
 ```
