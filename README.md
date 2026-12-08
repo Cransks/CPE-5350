@@ -3,6 +3,9 @@ CPE 5350 Final Project
 
 # FPGA CORDIC Accelerator
 
+## Team
+Jack Marshall, Jack Toyama, Melia Dobner, Wahaab Ademola
+
 ## Project Overview
 This project implements a pipelined CORDIC accelerator
 for sine and cosine generation using Verilog/SystemVerilog.
@@ -35,9 +38,3 @@ https://www.nature.com/articles/s41598-026-74995-2
 2. Integrate RCA, CLA, and hybrid arithmetic.
 3. Verify correct sine/cosine generation.
 4. Evaluate FPGA utilization, timing, and power.
-
-## Team
-Four-person project.
-
-## Status
-In development.
