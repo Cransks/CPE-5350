@@ -38,6 +38,28 @@ flowchart TD
     rca --> full_adder
 ```
 
+## Full CORDIC pipeline
+
+```mermaid
+flowchart TD
+    IN["Input angle (θ)"]
+
+    IN --> S0["Stage 0: Initialization and angle folding"]
+
+    S0 --> S1["Stage 1: ±16°"]
+    S1 --> S2["Stage 2: ±10°, ±4°"]
+    S2 --> S3["Stage 3: ±3°, ±1°"]
+    S3 --> S4["Stage 4: ±1°, ±0.25°"]
+    S4 --> S5["Stage 5: ±0.25°, ±0.0625°"]
+
+    S5 --> Q[Quadrant correction]
+    Q --> O[Output formatting]
+
+    O --> COS["cos(θ)"]
+    O --> SIN["sin(θ)"]
+```
+
+
 ## Flow chart of a single RCA/CLA stage
 
 ```mermaid
@@ -65,3 +87,4 @@ flowchart TD
 
     MUX --> OUT["Outputs (x', y', z')"]
 ```
+
