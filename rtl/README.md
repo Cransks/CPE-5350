@@ -2,14 +2,16 @@
 |---|---|
 | `full_adder.sv` | Single-bit full adder |
 | `rca.sv` | Parameterized ripple-carry adder |
-| `cla.sv` | Carry-lookahead adder |
-| `cordic_rca_stage.sv` | RCA-based scale-free CORDIC micro-rotation |
-| `cordic_cla_stage.sv` | CLA-based scale-free CORDIC micro-rotation |
-| `cordic.sv` | Five-stage pipelined CORDIC datapath with mutually exclusive micro-rotations |
-| `cordic_rca.sv` | All-RCA architecture synthesis top |
-| `cordic_cla.sv` | All-CLA architecture synthesis top |
-| `cordic_hybrid.sv` | Hybrid architecture synthesis top with 24 CLAs and 24 RCAs |
-
+| `cla.sv` | Parameterized Sklansky carry-lookahead adder |
+| `cordic_add.sv` | Configurable RCA or CLA addition and subtraction |
+| `cordic_candidate.sv` | Parallel positive and negative candidate rotation calculations |
+| `cordic_rotation_stage.sv` | Scale-free micro-rotation stage with constant coefficients, threshold selection, and bypass logic |
+| `cordic_rca_stage.sv` | Micro-rotation stage configured to use only RCAs |
+| `cordic_cla_stage.sv` | Micro-rotation stage configured to use only CLAs |
+| `cordic.sv` | Five-stage pipelined CORDIC datapath with initialization, adder configuration, and quadrant correction |
+| `cordic_rca.sv` | All-RCA synthesis top with 54 RCAs |
+| `cordic_cla.sv` | All-CLA synthesis top with 54 CLAs |
+| `cordic_hybrid.sv` | Hybrid synthesis top configurable for 27 CLAs and 27 RCAs or 18 CLAs and 36 RCAs |
 
 
 ## Module hierarchy
