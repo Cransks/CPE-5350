@@ -22,14 +22,22 @@ flowchart TD
 
     cordic --> cordic_rca_stage
     cordic --> cordic_cla_stage
+    cordic --> cordic_rotation_stage
 
-    cordic_rca_stage --> rca
-    cordic_cla_stage --> cla
+    cordic_rca_stage --> cordic_rotation_stage
+    cordic_cla_stage --> cordic_rotation_stage
+
+    cordic_rotation_stage --> cordic_candidate
+    cordic_candidate --> cordic_add
+
+    cordic_add --> rca
+    cordic_add --> cla
 
     rca --> full_adder
 ```
 
 ## Flow chart of a single RCA/CLA stage
+
 ```mermaid
 flowchart TD
     IN["Inputs (x, y, z)"]
@@ -39,11 +47,11 @@ flowchart TD
     IN --> T[Threshold logic]
     IN --> B[Bypass]
 
-    H --> HP[Positive high-angle rotation]
-    H --> HN[Negative high-angle rotation]
+    H --> HP["Positive high-angle rotation (3 adders)"]
+    H --> HN["Negative high-angle rotation (3 adders)"]
 
-    L --> LP[Positive low-angle rotation]
-    L --> LN[Negative low-angle rotation]
+    L --> LP["Positive low-angle rotation (3 adders)"]
+    L --> LN["Negative low-angle rotation (3 adders)"]
 
     HP --> MUX[Output MUX]
     HN --> MUX

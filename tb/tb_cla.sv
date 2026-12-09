@@ -2,21 +2,19 @@
 
 module tb_cla;
 
-    parameter N = 8;
+    parameter int N = 24;
 
-    reg  [N-1:0] a, b;
-    reg          cin;
+    logic [N-1:0] a, b;
+    logic cin;
 
     wire [N-1:0] sum;
-    wire         cout;
+    wire cout;
 
-    reg  [N:0] expected;
+    logic [N:0] expected;
 
-    integer i, j, k;
-    integer errors;
-    integer tests;
+    integer test_count = 0;
+    integer error_count = 0;
 
-    // Instantiate CLA
     cla #(.N(N)) dut (
         .a(a),
         .b(b),
@@ -25,55 +23,128 @@ module tb_cla;
         .cout(cout)
     );
 
-    initial begin
+    task automatic check_result;
+        begin
+            #1;
 
-        errors = 0;
-        tests  = 0;
+            expected = {1'b0, a} + {1'b0, b} + cin;
 
-        $display("Starting CLA verification...");
-        // Exhaustive testing
-        for (i = 0; i < 256; i = i + 1) begin
-            for (j = 0; j < 256; j = j + 1) begin
-                for (k = 0; k < 2; k = k + 1) begin
+            test_count++;
 
-                    a = i;
-                    b = j;
-                    cin = k;
+            assert ({cout, sum} === expected)
+            else begin
+                $error(
+                    "FAIL: A=%h B=%h Cin=%b | Got=%b_%h Expected=%h",
+                    a, b, cin, cout, sum, expected
+                );
 
-                    #1;
-
-                    expected = {1'b0,a} + {1'b0,b} + cin;
-
-                    tests = tests + 1;
-
-                    if ({cout,sum} !== expected) begin
-
-                        errors = errors + 1;
-
-                        $display(
-                            "ERROR: A=%h B=%h Cin=%b Expected=%h Actual=%h",
-                            a, b, cin, expected, {cout,sum}
-                        );
-
-                    end
-
-                end
+                error_count++;
             end
         end
+    endtask
 
-        $display("--------------------------------");
-        $display("Total tests : %0d", tests);
-        $display("Total errors: %0d", errors);
-        $display("--------------------------------");
+    task automatic test_pair(
+        input logic [N-1:0] ta,
+        input logic [N-1:0] tb
+    );
+        begin
+            a = ta;
+            b = tb;
 
-        if (errors == 0)
-            $display("CLA VERIFICATION PASSED");
+            cin = 0;
+            check_result();
+
+            cin = 1;
+            check_result();
+        end
+    endtask
+
+    initial begin
+
+        $display("CLA VERIFICATION TESTBENCH");
+        $display("Width = %0d bits", N);
+
+        a = '0;
+        b = '0;
+        cin = 0;
+
+        // basic addition
+        $display("TEST 1: Basic Addition");
+
+        test_pair('d5, 'd3);
+        test_pair('d10, 'd20);
+        test_pair('d100, 'd200);
+
+        // boundary conditions
+        $display("TEST 2: Boundary Conditions");
+
+        test_pair('0, '0);
+        test_pair('1, '0);
+        test_pair('0, '1);
+        test_pair('1, '1);
+
+        // carry propagation
+        $display("TEST 3: Carry Propagation");
+
+        for (int i = 1; i <= N; i++) begin
+            a = {N{1'b1}} >> (N-i);
+            b = 'd1;
+            cin = 0;
+            check_result();
+        end
+
+        // subtraction
+        $display("TEST 4: Subtraction");
+
+        a = 'd50;
+        b = ~N'('d20);
+        cin = 1;
+        check_result();
+
+        a = 'd20;
+        b = ~N'('d50);
+        cin = 1;
+        check_result();
+
+        a = 'd100;
+        b = ~N'('d100);
+        cin = 1;
+        check_result();
+
+        // randomized testing
+        $display("TEST 5: Randomized Testing");
+
+        for (int i = 0; i < 10000; i++) begin
+            a = N'({$urandom, $urandom});
+            b = N'({$urandom, $urandom});
+            cin = 1'($urandom);
+
+            check_result();
+        end
+
+        // exhaustive 8-bit testing
+        if (N == 8) begin
+
+            $display("TEST 6: Exhaustive Testing");
+
+            for (int i = 0; i < 256; i++) begin
+                for (int j = 0; j < 256; j++) begin
+                    test_pair(N'(i), N'(j));
+                end
+            end
+
+        end
+
+        $display("Tests Run = %0d", test_count);
+        $display("Errors    = %0d", error_count);
+
+        if (error_count == 0)
+            $display("ALL CLA TESTS PASSED");
         else
-            $display("CLA VERIFICATION FAILED");
+            $fatal(1, "CLA VERIFICATION FAILED");
 
         $finish;
 
     end
 
 endmodule
-
